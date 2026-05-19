@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fabiola & Manuel — Nuestra Boda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #F8F5F0;
+  color: #2C1810;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 16px 16px;
+  background: #F8F5F0;
+}
+
+.hero img {
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  display: block;
+  box-shadow: 0 4px 32px rgba(44, 24, 16, 0.12);
+}
+
+.container {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 40px 0;
+  text-align: center;
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C8A84E, transparent);
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+/* Countdown */
+.countdown h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  color: #A6882E;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+.cd-item { display: flex; flex-direction: column; align-items: center; }
+.cd-num {
+  font-size: clamp(38px, 5vw, 50px);
+  font-weight: 600;
+  color: #7A1A2E;
+  line-height: 1;
+}
+.cd-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #6B5A52;
+  margin-top: 4px;
+}
+.cd-sep {
+  font-size: 36px;
+  color: #C8A84E;
+  line-height: 1;
+  padding-top: 4px;
+}
+
+/* RSVP */
+.rsvp p {
+  font-size: 17px;
+  color: #6B5A52;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.deadline {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: #7A1A2E;
+  font-weight: 600;
+  padding: 10px 32px;
+  border: 1px solid #7A1A2E;
+  display: inline-block;
+}
+
+/* Gift List */
+.gift p {
+  font-size: 17px;
+  color: #6B5A52;
+  margin-bottom: 24px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 36px;
+  background: #C8A84E;
+  color: #FAFAF6;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+.btn:hover { background: #A6882E; }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 32px 24px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #6B5A52;
+  opacity: 0.5;
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 16px 8px 8px; }
+  .countdown-grid { gap: 16px; }
+  .cd-sep { display: none; }
+  section { padding: 32px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <img src="invitacion.png" alt="Invitación de matrimonio Fabiola y Manuel">
+</div>
+
+<div class="container">
+
+  <!-- Countdown -->
+  <section class="countdown">
+    <h2>Faltan</h2>
+    <div class="countdown-grid" id="countdown">
+      <div class="cd-item">
+        <span class="cd-num" id="cd-days">00</span>
+        <span class="cd-label">Días</span>
+      </div>
+      <span class="cd-sep">:</span>
+      <div class="cd-item">
+        <span class="cd-num" id="cd-hours">00</span>
+        <span class="cd-label">Horas</span>
+      </div>
+      <span class="cd-sep">:</span>
+      <div class="cd-item">
+        <span class="cd-num" id="cd-minutes">00</span>
+        <span class="cd-label">Minutos</span>
+      </div>
+      <span class="cd-sep">:</span>
+      <div class="cd-item">
+        <span class="cd-num" id="cd-seconds">00</span>
+        <span class="cd-label">Segundos</span>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- RSVP -->
+  <section class="rsvp">
+    <p>Te agradecemos confirmar tu presencia antes del</p>
+    <div class="deadline">1 de Julio, 2026</div>
+  </section>
+
+  <hr>
+
+  <!-- Lista de Novios -->
+  <section class="gift">
+    <p>Si deseas colaborar con nuestra luna de miel, puedes hacerlo a través de nuestra lista.</p>
+    <a href="https://milistadenovios.cl/enviar-regalo?id=37763" target="_blank" rel="noopener noreferrer" class="btn">Ir a la Lista de Novios</a>
+  </section>
+
+</div>
+
+<footer>
+  Fabiola &amp; Manuel · 8 · 8 · 2026
+</footer>
+
+<script>
+(function() {
+  const wedding = new Date('2026-08-08T17:30:00-04:00').getTime();
+  const d = document.getElementById('cd-days');
+  const h = document.getElementById('cd-hours');
+  const m = document.getElementById('cd-minutes');
+  const s = document.getElementById('cd-seconds');
+
+  function update() {
+    const diff = wedding - Date.now();
+    if (diff <= 0) { d.textContent = h.textContent = m.textContent = s.textContent = '00'; return; }
+    d.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    h.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+    m.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+    s.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+  }
+  update();
+  setInterval(update, 1000);
+})();
+</script>
+
+</body>
+</html>
